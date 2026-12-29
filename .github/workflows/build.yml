@@ -15,7 +15,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -25,11 +25,14 @@ jobs:
         with:
           gradle-version: 8.12
 
+      - name: Extract source project
+        run: unzip -q NovaLite_FastExp_Source.zip -d source
+
       - name: Build JAR
-        run: gradle build --stacktrace
+        run: gradle -p source/nova-lite build --stacktrace
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: Nova-Lite-Fast-Exp
-          path: build/libs/*.jar
+          path: source/nova-lite/build/libs/*.jar
